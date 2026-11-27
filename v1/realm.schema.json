@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OF Contracts realm 0.1.0",
+  "type": "object",
+  "required": [
+    "contract_id",
+    "contract_version",
+    "baseline",
+    "client_profile",
+    "content_manifest",
+    "ruleset_revision",
+    "capabilities"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "ofsf.extensions.v1"
+    },
+    "contract_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "baseline": {
+      "const": "ofsf.native"
+    },
+    "client_profile": {
+      "const": "ofsf.pc.native.v1"
+    },
+    "content_manifest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "ruleset_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "contains": {
+        "const": "content.catalog.v1"
+      }
+    }
+  }
+}

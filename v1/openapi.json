@@ -1,0 +1,84 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OF Contracts · 扩展目录",
+    "version": "0.1.0",
+    "description": "玩家网关只读接口。content_manifest 对应 /content 完整 UTF-8 响应正文字节的 SHA-256。"
+  },
+  "paths": {
+    "/of-contracts/v1/realm": {
+      "get": {
+        "operationId": "DescribeRealm",
+        "summary": "读取基线身份、能力和目录摘要",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "读取成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./realm.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "目录暂不可用，请保留原玩法入口。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "const": "content_catalog_unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/of-contracts/v1/content": {
+      "get": {
+        "operationId": "GetContentCatalog",
+        "summary": "读取服主发布的内容目录",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "读取成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./catalog.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "目录暂不可用，请保留原玩法入口。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "const": "content_catalog_unavailable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
