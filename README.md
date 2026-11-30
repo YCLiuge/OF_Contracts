@@ -1,4 +1,4 @@
-# OF Contracts · 开放空间统一协议
+# OF Contracts · OF 统一协议
 
 `OF_SF`（服务端）、`OF_SF_Launcher`（登陆器）与 `overfiled-mod`（客户端扩展）共用的跨实现协议标准。当前发布版本：**0.1.0**。
 

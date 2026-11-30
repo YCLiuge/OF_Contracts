@@ -1,6 +1,6 @@
 # 原生 PC 协议档案（`ofsf.pc.native.v1`）
 
-本目录记录《开放空间》1.1.12 PC 客户端与服务端通信所使用的原生报文编号与 Protobuf 定义：
+本目录记录 OF 1.1.12 PC 客户端与服务端通信所使用的原生报文编号与 Protobuf 定义：
 
 - [messages.csv](messages.csv)：无表头 UTF-8（LF）编号表，按 ID 升序收录 **733** 条消息（303 请求、303 响应、127 通知）。
 - [net.proto](net.proto)：对应消息结构的 Protobuf 定义（LF）。
